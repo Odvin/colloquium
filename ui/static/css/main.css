@@ -1,0 +1,116 @@
+:root {
+    color-scheme: light;
+    /*noinspection CssInvalidFunction*/
+    --primary-color: light-dark(#333, #fafafa);
+    /*noinspection CssInvalidFunction*/
+    --primary-background: light-dark(#f0f0f0, #121212);
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: var(--primary-color);
+    background-color: var(--primary-background);
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.chat-app {
+    margin: 50px auto;
+    width: 450px;
+    text-align: center;
+    background-color: #fff;
+    color: #212121;
+    padding: 0 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+.messages-area {
+    margin: auto;
+    width: 410px;
+}
+
+.messages-area textarea {
+    resize: none;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+}
+
+.messages-area input[type='text'] {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.messages-area input[type='submit'] {
+    background-color: #212121;
+    color: #fff;
+    padding: 10px 48px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+}
+
+.login-content {
+    background-color: #fff;
+    width: 300px;
+    margin: 30px auto 15%;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.login-content #chat-creation {
+    display: none;
+}
+
+.login-content label {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.login-content input[type='text'],
+.login-content input[type='password'] {
+    text-align: center;
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.login-content input[type='submit'] {
+    background-color: #fff;
+    border: 2px solid #212121;
+    color: #212121;
+    padding: 10px 48px;
+    margin: 10px 0;
+    border-radius: 14px;
+    cursor: pointer;
+    min-width: 185px;
+}
+
+select {
+    text-align: center;
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    outline: none;
+    box-sizing: border-box;
+}

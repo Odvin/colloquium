@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/ui/static/css/main.css" />
+    <title>Colloquium</title>
+</head>
+<body>
+<div class="chat-app">
+    <div class="login-content">
+        <h2>Provide credentials</h2>
+        <form id="login-form">
+            <label>
+                Your name in the chat
+                <input type="text" name="nickname" placeholder="nickname" />
+            </label>
+            <label>
+                Password for participants of the chat
+                <input type="password" name="password" placeholder="password" />
+            </label>
+            <label>
+                <input type="checkbox" name="newChat"/>
+                Create new chat
+            </label>
+            <div id="chat-creation">
+            <label>
+                <input type="password" name="apikey" placeholder="API key" />
+                Server credentials
+            </label>
+            <label>
+                <select name="selected-chatroom">
+                    <option value="15" selected>TTL 15 minutes</option>
+                    <option value="30">TTL 30 minutes</option>
+                    <option value="30">TTL 60 minutes</option>
+                </select>
+                Chat session duration
+            </label>
+            </div>
+            <input type="submit" value="Connect" />
+        </form>
+    </div>
+</div>
+</body>
+<script type="module" src="/ui/static/js/main.mjs"></script>
+</html>
