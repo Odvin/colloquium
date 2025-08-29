@@ -9,37 +9,77 @@
 <body>
 <div class="chat-app">
     <div class="login-content">
+        <div class="login-content-help">
+            <span id="show-login-help">?</span>
+        </div>
         <h2>Provide credentials</h2>
         <form id="login-form">
             <label>
                 Your name in the chat
-                <input type="text" name="nickname" placeholder="nickname" />
+                <input
+                        type="text"
+                        name="nickname"
+                        placeholder="nickname"
+                        pattern="^[A-Z][a-z]{3,15}$"
+                        required
+                />
             </label>
             <label>
                 Password for participants of the chat
-                <input type="password" name="password" placeholder="password" />
+                <input
+                        type="password"
+                        name="password"
+                        placeholder="strong password"
+                        pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,30}$"
+                        required
+                />
             </label>
             <label>
-                <input type="checkbox" name="newChat"/>
-                Create new chat
+                <input type="checkbox" name="createChat"/>
+                Create chat
             </label>
-            <div id="chat-creation">
-            <label>
-                <input type="password" name="apikey" placeholder="API key" />
+            <label class="create-chat-params">
+                <input
+                        type="password"
+                        name="confirmPassword"
+                        placeholder="repeat the password"
+                />
+                Confirm the password
+            </label>
+            <label class="create-chat-params">
+                <input
+                        type="password"
+                        name="apikey"
+                        placeholder="API key"
+                        pattern="^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                />
                 Server credentials
             </label>
-            <label>
-                <select name="selected-chatroom">
-                    <option value="15" selected>TTL 15 minutes</option>
-                    <option value="30">TTL 30 minutes</option>
-                    <option value="30">TTL 60 minutes</option>
-                </select>
-                Chat session duration
-            </label>
-            </div>
+
             <input type="submit" value="Connect" />
         </form>
     </div>
+    <div id="login-help" class="modal">
+        <div class="modal-content">
+            <span id="hide-login-help" class="close">&times;</span>
+            <h3>Login help</h3>
+            <ul>
+                <li>
+                    Joining an existing chat:
+                    <p>Enter your nickname and the password provided by the chat creator.</p>
+                </li>
+                <li>
+                    Creating a new chat:
+                    <p>Set your nickname and choose a strong password. This password will allow others to join the chat.</p>
+                    <p>Anyone who knows the password will be able to connect.</p>
+                </li>
+                <li>
+                    As the chat creator:
+                    <p>You must provide an API Key to authenticate with the server. Participants only need the password you created—they do not need the API Key.</p>
+                </li>
+            </ul>
+    </div>
+</div>
 </div>
 </body>
 <script type="module" src="/ui/static/js/main.mjs"></script>
